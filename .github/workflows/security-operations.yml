@@ -1,0 +1,72 @@
+name: Tarea 4 - Trivy y control operativo
+
+on:
+  workflow_dispatch:
+    inputs:
+      image_ref:
+        description: "Imagen GHCR de Tarea 3, preferiblemente fijada por digest"
+        required: true
+        type: string
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+  packages: read
+  security-events: write
+
+jobs:
+  scan:
+    name: Analizar imagen con Trivy
+    runs-on: ubuntu-latest
+    env:
+      IMAGE_REF: ${{ inputs.image_ref || vars.IMAGE_REF }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verificar referencia de imagen
+        run: test -n "$IMAGE_REF"
+      - name: Iniciar sesión en GHCR
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Descargar imagen
+        run: docker pull "$IMAGE_REF"
+      - name: Escanear vulnerabilidades con Trivy
+        uses: aquasecurity/trivy-action@0.28.0
+        with:
+          image-ref: ${{ env.IMAGE_REF }}
+          format: table
+          exit-code: "0"
+          severity: "CRITICAL,HIGH,MEDIUM"
+          ignore-unfixed: true
+
+  operational:
+    name: Comprobar configuración y rendimiento
+    runs-on: ubuntu-latest
+    env:
+      IMAGE_REF: ${{ inputs.image_ref || vars.IMAGE_REF }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Iniciar sesión en GHCR
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Ejecutar escenarios con la misma imagen
+        run: |
+          chmod +x scripts/run_scenarios.sh
+          ./scripts/run_scenarios.sh
+      - name: Publicar resultados operativos
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: resultados-operativos
+          path: results-*.json
+          if-no-files-found: warn
+          retention-days: 7
