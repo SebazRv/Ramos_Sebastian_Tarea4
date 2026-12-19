@@ -49,7 +49,12 @@ El escenario problemático está diseñado para fallar porque el límite observa
 La corrección se realiza cambiando `LIMITE_PEDIDOS` de 20 a 5 al iniciar el contenedor. Se reutiliza la misma imagen por digest; no se ejecuta `docker build` ni se publica una imagen nueva.
 
 ## 6. Evidencias
-- Workflow Trivy y control operativo: **[PEGAR URL REAL DE ACTIONS]**
-- Digest de imagen utilizado: **[PEGAR DIGEST REAL DE TAREA 3]**
-- Resumen Trivy y acción tomada: **[COMPLETAR CON RESULTADO REAL]**
-- Tabla de métricas: completar con los JSON descargados de Actions.
+- Workflow Trivy y control operativo: https://github.com/SebazRv/Ramos_Sebastian_Tarea4/actions/runs/50550598172/job/155978637266
+- <img width="1179" height="685" alt="image" src="https://github.com/user-attachments/assets/a9f9ade7-b001-4a32-b323-82f655c36438" />
+
+- Digest de imagen utilizado: ghcr.io/sebazrv/portal-pedidos@sha256:a24d37e69e30a408a6cdd0490e16cc3b99ab32a24f281e63c9f3e41a6a19d682
+- Resumen Trivy y acción tomada: El análisis de la imagen publicada en GHCR identificó cinco vulnerabilidades de severidad media en la dependencia pip 25.0.1. No se detectaron vulnerabilidades altas ni críticas, y el sistema Debian no presentó vulnerabilidades en el escaneo.
+
+Como acción de mejora, se recomienda actualizar pip a una versión corregida y realizar un nuevo escaneo de seguridad. Los resultados obtenidos corresponden al digest original analizado. 
+- Tabla de métricas: <img width="619" height="759" alt="image" src="https://github.com/user-attachments/assets/4855a992-b17d-4c9b-85e6-c9abc1009fa2" />
+
