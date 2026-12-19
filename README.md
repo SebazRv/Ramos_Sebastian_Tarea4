@@ -1,6 +1,6 @@
 # S4 – Seguridad de imágenes y control operativo
 
-**Repositorio:** `Apellido_Nombre_Tarea4`  
+**Repositorio:** `Ramos_Sebastian_Tarea4`  
 **Imagen evaluada:** la imagen `2.0` ya construida y publicada en GHCR en la Tarea 3. No se reconstruye para esta actividad.
 
 ## 1. Análisis de seguridad con Trivy
